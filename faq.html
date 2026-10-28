@@ -305,11 +305,13 @@ Examples of <strong>bad topology</strong>:
 <p>For selected strands you can use <a href="uv_material.html#set-uv-region">Set UV region</a></p>
 <h3 id="how-do-i-change-hair-texture">How do I change hair texture?<a class="headerlink" href="#how-do-i-change-hair-texture" title="Permanent link">&para;</a></h3>
 <p>To change hair texture you first need to identify which material <a href="hair_profiles.html">Hair Profile</a> is using.</p>
-<p><img alt="Hair System UI" src="img/hsystem_setup_profile.jpeg" />
-<em>by default hair will receive material named <code>HT_Defautl_Material</code></em></p>
+<!--  ![Hair System UI](img/hsystem_setup_profile.jpeg) -->
+<!-- *by default hair will receive material named `HT_Defautl_Material`* -->
+
 <ol>
-<li>Identify profile material, and open it in Shader editor (see yellow boxes below)</li>
-<li>Find texture node and change the hair texture, to any other image you want</li>
+<li>Go to Hair System &gt; Profile panel</li>
+<li>In sub-panel: 'Profile: Source Mesh, Material and UV' check which material your hair is using</li>
+<li>Open your material in Blender Shader Editor, find texture node and swap texture to the new one</li>
 </ol>
 <p><img alt="Hair Texture Edit" src="img/faq/hair_texture_change.jpg" />
 <em>Remember to connect Vector input of texture node, to <code>HTool_UV</code> node - or texture won't be mapped correctly</em></p>
