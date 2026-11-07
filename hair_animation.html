@@ -116,7 +116,13 @@
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#hair-skinning">Hair Skinning</a>
         <ul>
-    <li class="toctree-l3"><a class="reference internal" href="#parameters_1">Parameters</a>
+    <li class="toctree-l3"><a class="reference internal" href="#bones">Bones</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#head-weights">Head Weights</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#bone-influence">Bone Influence</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#voxel-settings">Voxel Settings</a>
     </li>
         </ul>
     </li>
@@ -172,7 +178,7 @@ Your browser does not support the video tag.
 <p>Hair Tool give you option to both:</p>
 <ul>
 <li>bone chains generation,</li>
-<li>adjust automatic skinning,</li>
+<li>adjust automatic skinning (voxel based),</li>
 <li>ability to animate generated bones using simple jiggle physics.</li>
 </ul>
 <blockquote>
@@ -217,8 +223,8 @@ Your browser does not support the video tag.
 <p><img alt="Bones Generation Mode" src="img/hair_anim/all_vs_active_stripe.gif" />
 <em><strong>Bones Generation Mode</strong> - Generate separate bone chain for each selected mesh strand, or generate only one chain for mesh island with active face/edge/face (other selected islands will use active chain for skining - good for clumps)</em></p>
 <h4 id="hair-skinning">Hair Skinning<a class="headerlink" href="#hair-skinning" title="Permanent link">&para;</a></h4>
-<p>This operator will automatically assign weights to <a href="#generate-bones">bone chains</a> giving more natural, hair like results, compared to Blender's built-in 'Automatic Weights' option. Each haircard will receive weighted which will make it move as one piece of geometry (its vertices won't stretch apart).<br>
-This operator is available under Ctrl+Shift+H &gt; <strong>Skin Haircards to Bone Chains</strong> in: object, edit and weight paint mode. If executed in edit mode or weight paint mode, then only selected haircards can be skinned to bones.</p>
+<p>This operator automatically assigns weights to <a href="#generate-bones">bone chains</a>. Weights are generated in a 3D voxel grid, so each haircard follows its bones as one piece of geometry (its vertices won't stretch apart), which gives more natural, hair like results than Blender's 'Automatic Weights'.<br>
+This operator is available under Ctrl+Shift+H &gt; <strong>Voxel Haircard Skinning</strong> in: object, edit and weight paint mode. If executed in edit mode or weight paint mode, then only selected haircards can be skinned to bones.</p>
 <video style="width:100%" controls>
   <source src="./video/hair_skining.mp4" type="video/mp4">
 Your browser does not support the video tag.
@@ -227,14 +233,51 @@ Your browser does not support the video tag.
 <blockquote>
 <p><strong>Note</strong>: This operator requires Head bone to be set. Usually it should be detected automatically.</p>
 <p><strong>Note</strong>: You can skin only selected haircards to selected bone chains by running this operator in edit mode or weight paint mode. And in <strong>Bone Source</strong> pick: <code>Selected Pose Bones</code> option. This way you can force one hair clump to follow one bone chain.</p>
+<p><strong>Tip</strong>: A low <strong>Grid Resolution</strong> (around 20) usually works best. Voxels should be about as big as a haircard quad or bigger, so the whole hair volume is filled.</p>
 </blockquote>
-<h5 id="parameters_1">Parameters<a class="headerlink" href="#parameters_1" title="Permanent link">&para;</a></h5>
+<h5 id="bones">Bones<a class="headerlink" href="#bones" title="Permanent link">&para;</a></h5>
 <ul>
-<li><strong>Armature</strong> - target armature from which hair bones chains will be picked from. By default it will use selected mesh object's armature modifier target.</li>
-<li><strong>Head bone</strong> - head bone of your character rig,</li>
-<li><strong>Bone Source</strong> - Collection or Selected pose bones,</li>
-<li><strong>Split Strands</strong> - if enabled it will try to skin each haircard as one piece of geometry (its vertices won't stretch apart). Default: On</li>
-<li><strong>Smooth Factor</strong> - Additional post processing smoothing of generated weights. Default: 0.5</li>
+<li><strong>Armature</strong> - Armature with the hair bone chains. By default it is the target of the mesh's Armature modifier.</li>
+<li><strong>Head Bone</strong> - Head bone of your character rig.</li>
+<li><strong>Bone Source</strong> - Which bones are used: all deform bones, a bone collection or selected pose bones.</li>
+<li><strong>Affect Only Selected Mesh</strong> - Skin only selected haircards (edit and weight paint mode).</li>
+</ul>
+<h5 id="head-weights">Head Weights<a class="headerlink" href="#head-weights" title="Permanent link">&para;</a></h5>
+<p>Haircard roots usually follow the head. These options decide how much head weight each card gets.</p>
+<ul>
+<li><strong>Head Weight Sources</strong> - Where head weight comes from. You can combine them:<ul>
+<li><strong>Virtual Head Bone</strong> - Extends every chain root back into the head, so roots fade smoothly from head to hair bones.</li>
+<li><strong>Scalp Mesh Distance</strong> - Head weight fades with distance to a scalp mesh.</li>
+<li><strong>Haircard Roots</strong> - Head weight fades with distance to the haircard roots.</li>
+</ul>
+</li>
+<li><strong>Virtual Bone Multiplier</strong> - How far the virtual head bone reaches. Higher = more head weight.</li>
+<li><strong>Scalp Mesh</strong> - Scalp object for Scalp Mesh Distance. If it is missing, this source is ignored and you get a warning.</li>
+<li><strong>Automatic Head Fade Distance</strong> - Picks the fade distance for you from the distance between roots and bones. <strong>Auto Distance Multiplier</strong> scales it.</li>
+<li><strong>Head Fade Distance</strong> - Fade distance used when automatic is off.</li>
+<li><strong>Distance Fade Range</strong> - How soft the fade is. Lower = sharper edge.</li>
+<li><strong>Lock Head Weights</strong> - Uses the scalp / roots fade as the exact head weight, and bones share the rest. Only works with Scalp Mesh Distance and Haircard Roots (not with Virtual Head Bone alone).</li>
+</ul>
+<h5 id="bone-influence">Bone Influence<a class="headerlink" href="#bone-influence" title="Permanent link">&para;</a></h5>
+<ul>
+<li><strong>Bone Radius Mode</strong> - How far each bone's weight spreads sideways:<ul>
+<li><strong>From Neighbour Distance</strong> (default) - Radius from the distance to the closest other bone chain, one radius per chain. Set the factor with <strong>Neighbour Multiplier</strong> (default 1.0).</li>
+<li><strong>Read From Bones</strong> - Uses the envelope radius of each bone, so you can edit it by hand (switch armature display to Envelope).</li>
+<li><strong>Fixed</strong> - Same radius for all bones (<strong>Bone Lateral Range</strong>, in voxels).</li>
+</ul>
+</li>
+<li><strong>Write Radii to Bones</strong> - Saves the radius used into bone envelopes. Run once, then tweak them and use <em>Read From Bones</em>.</li>
+<li><strong>Adjacent Bone Blending</strong> - Softness of the blend between neighbouring bones in a chain.</li>
+<li><strong>Lock Guides per Card</strong> - Each card keeps following the same bone chains from root to tip, instead of switching to other chains halfway. Default: On</li>
+<li><strong>Guides per Card</strong> - How many chains one card can follow. Use 2 for cards between parallel chains, 3-4 for cards scattered over a surface.</li>
+</ul>
+<h5 id="voxel-settings">Voxel Settings<a class="headerlink" href="#voxel-settings" title="Permanent link">&para;</a></h5>
+<ul>
+<li><strong>Grid Resolution</strong> - Number of voxels along the longest side of the hair. Low (around 20) = smoother weights, high = more detail.</li>
+<li><strong>Voxel Padding</strong> - Grows the hair volume by this many voxels. Close gaps between cards to let weights flow between them. Weights never cross empty space.</li>
+<li><strong>Voxel Smooth Iterations</strong> - Smoothing of weights inside the grid.</li>
+<li><strong>Show Debug Mesh</strong> - Creates a mesh showing the voxels and their weights.</li>
+<li><strong>Reset</strong> - Resets all options to defaults.</li>
 </ul>
 <h4 id="jiggle-physics">Jiggle Physics<a class="headerlink" href="#jiggle-physics" title="Permanent link">&para;</a></h4>
 <p>Hair Tool comes with built-in jiggle physics system that can be used to animate hair bone chains.</p>
