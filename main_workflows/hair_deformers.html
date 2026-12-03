@@ -305,7 +305,7 @@ Your browser does not support the video tag.
 <p><strong>Note</strong>: You may want to use <a href="#bakecache-hair">Bake</a> deformer first, so that strands will not be regenerated on every frame</p>
 <p><strong>Note</strong>: If you notice some jittering, try reducing gravity and increasing damping.</p>
 </blockquote>
-<p>For now self collisions are disabled, since you would have to subdivide strands a lot, to get good results. Long hair simulation may not look the best. But at least new HTool 4.x physics does not exploade like it used to in HT 3.x</p>
+<p><strong>UPDATE</strong>: in Blender 5.2+ HTool is using new Blender built-in <a href="https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/simulation/hair_dynamics.html#hair-dynamics">Hair Physics</a> system, which is much more stable and faster than previous one.</p>
 <h5 id="follow-proxy">Follow Proxy<a class="headerlink" href="#follow-proxy" title="Permanent link">&para;</a></h5>
 <video style="width:100%" controls>
   <source src="../img/geo_nodes_hair/follow_proxy.mp4" type="video/mp4">
@@ -358,6 +358,11 @@ Your browser does not support the video tag.
 Your browser does not support the video tag.
 </video>
 <p><em>We add curls effect to second Hair System and play with the: Frequency and Phase. The amount of curls (and clumps) is determined by parent strand count. <a href="hair_system.html#child-parent-setup">Child-parent</a> setup is needed</em></p>
+<video style="width:100%" controls>
+<source src="../img/geo_nodes_hair/curls_align.mp4" type="video/mp4">
+Your browser does not support the video tag.
+</video>
+<p><em>Demo of <code>Align Curls</code> and <code>Use Parent Space</code> (this need parent) options</em></p>
 <h4 id="delete-strands">Delete Strands<a class="headerlink" href="#delete-strands" title="Permanent link">&para;</a></h4>
 <video style="width:100%" controls>
   <source src="../img/geo_nodes_hair/delete_strands.mp4" type="video/mp4">
