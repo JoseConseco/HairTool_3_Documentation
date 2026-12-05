@@ -185,7 +185,9 @@
 <li>
 <p>I need to use old Blender</p>
 <ul>
-<li>For Blender 4.2+ - use Hair Tool 4.x + 'HairLibrary_4.x_date.zip'</li>
+<li>The latest Hair Tool (4.6.x and newer) works only in Blender 5.2 and newer. See <a href="index.html#supported-blender-versions">Supported Blender versions</a></li>
+<li>For Blender 4.5-5.1 - use Hair Tool 4.5.9 + 'HairLibrary_4.5_29.11.2025.zip'</li>
+<li>For Blender 4.2-4.4 - use Hair Tool 4.3.0 + 'HairLibrary_4.x_date.zip'</li>
 <li>For Blender 3.6-4.1 - use Hair Tool 3.x, and HairLibrary_3.x_date.zip</li>
 <li>For Blender 3.3-3.6 - use Hair Tool. 2.46 (last version that supports 'old' curves), and HairLib_18_12_2022.zip</li>
 </ul>
@@ -288,7 +290,7 @@ Hair Tool will add this entry automatically, but sometimes, for example after Bl
 <h3 id="how-do-generate-bones-for-custom-cards">How do Generate Bones for custom cards?<a class="headerlink" href="#how-do-generate-bones-for-custom-cards" title="Permanent link">&para;</a></h3>
 <iframe width="560" height="315" src="https://www.youtube.com/embed/NVc3nRveFnU?si=Ga1brICBZeEuwj1h" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
-<p>Hair Tool semi-automatic <a href="hair_animation.html#bones-setup">bone and weights generation</a> may not work <strong>if your hair-cards were not made in Hair Tool</strong>. In that case you will need manually do some steps to make the 'Bone Generator' tool work (you will need to create helper uv called: <code>HairTool_UV</code> - show in video above).</p>
+<p>Hair Tool semi-automatic <a href="hair_animation.html#generate-bones">bone and weights generation</a> may not work <strong>if your hair-cards were not made in Hair Tool</strong>. In that case you will need manually do some steps to make the 'Bone Generator' tool work (you will need to create helper uv called: <code>HairTool_UV</code> - show in video above).</p>
 <h3 id="error-when-using-curves-from-grid-surface">Error when using Curves from Grid surface<a class="headerlink" href="#error-when-using-curves-from-grid-surface" title="Permanent link">&para;</a></h3>
 <p>Make sure your source grid surface has proper topology.
 Examples of <strong>bad topology</strong>:
@@ -306,7 +308,7 @@ Examples of <strong>bad topology</strong>:
 <h3 id="how-do-i-change-hair-texture">How do I change hair texture?<a class="headerlink" href="#how-do-i-change-hair-texture" title="Permanent link">&para;</a></h3>
 <p>To change hair texture you first need to identify which material <a href="hair_profiles.html">Hair Profile</a> is using.</p>
 <!--  ![Hair System UI](img/hsystem_setup_profile.jpeg) -->
-<!-- *by default hair will receive material named `HT_Defautl_Material`* -->
+<!-- *by default hair will receive material named `HT_Default_Material`* -->
 
 <ol>
 <li>Go to Hair System &gt; Profile panel</li>

@@ -231,7 +231,7 @@ Your browser does not support the video tag.
 </video>
 <p><em>In this demo we generate weights to one of the Hair Presets from <a href="hair_library.html">Hair Tool Library</a>. I used <a href="https://bartoszstyperek.gumroad.com/l/wobbly_wiggler">Wobbly Wiggler</a> addon but HTool has its own (simpler) simulator see <a href="#jiggle-physics">here</a></em></p>
 <blockquote>
-<p><strong>Note</strong>: This operator requires Head bone to be set. Usually it should be detected automatically.</p>
+<p><strong>Note</strong>: This operator uses the Head bone. Usually it is detected automatically. If the armature has no Head bone, the operator shows a warning and still generates the weights. The head weights are then written to a vertex group with the Head bone name.</p>
 <p><strong>Note</strong>: You can skin only selected haircards to selected bone chains by running this operator in edit mode or weight paint mode. And in <strong>Bone Source</strong> pick: <code>Selected Pose Bones</code> option. This way you can force one hair clump to follow one bone chain.</p>
 <p><strong>Tip</strong>: A low <strong>Grid Resolution</strong> (around 20) usually works best. Voxels should be about as big as a haircard quad or bigger, so the whole hair volume is filled.</p>
 </blockquote>

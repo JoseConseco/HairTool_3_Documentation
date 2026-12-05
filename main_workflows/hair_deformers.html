@@ -300,12 +300,14 @@ Deformers are stacked on top of each other, just like Blender modifiers.</p>
 Your browser does not support the video tag.
 </video>
 
-<p>You can add collision objects, control: wind, gravity, damping etc. Not perfect yet, but can give some nice results. For more advanced physics simulation we may need to wait for native blender geo-nodes physics integration.</p>
+<p>Since Blender 5.2, the Physics deformer uses the Blender built-in <a href="https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/simulation/hair_dynamics.html#hair-dynamics">Hair Physics</a> system. It is much more stable and faster than the old Hair Tool physics.</p>
+<p>You can add collision objects and control: wind, gravity, damping etc.</p>
 <blockquote>
 <p><strong>Note</strong>: You may want to use <a href="#bakecache-hair">Bake</a> deformer first, so that strands will not be regenerated on every frame</p>
 <p><strong>Note</strong>: If you notice some jittering, try reducing gravity and increasing damping.</p>
+<p><strong>Note</strong>: The video above shows the old Hair Tool physics (before Blender 5.2). The options are different now.</p>
+<p><strong>Note for old files</strong>: a Physics deformer made in an older Hair Tool release must be updated. Select it and use the Update button of the deformer.</p>
 </blockquote>
-<p><strong>UPDATE</strong>: in Blender 5.2+ HTool is using new Blender built-in <a href="https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/simulation/hair_dynamics.html#hair-dynamics">Hair Physics</a> system, which is much more stable and faster than previous one.</p>
 <h5 id="follow-proxy">Follow Proxy<a class="headerlink" href="#follow-proxy" title="Permanent link">&para;</a></h5>
 <video style="width:100%" controls>
   <source src="../img/geo_nodes_hair/follow_proxy.mp4" type="video/mp4">
@@ -368,6 +370,8 @@ Your browser does not support the video tag.
 Your browser does not support the video tag.
 </video>
 <p><em>Demo of <code>Align Curls</code> and <code>Use Parent Space</code> (this need parent), phase and gravity options</em></p>
+<p><img alt="Align Curls" src="../img/align_curls.jpg" />
+<em>Align Curls: Left - OFF, right - ON</em></p>
 <h4 id="delete-strands">Delete Strands<a class="headerlink" href="#delete-strands" title="Permanent link">&para;</a></h4>
 <video style="width:100%" controls>
   <source src="../img/geo_nodes_hair/delete_strands.mp4" type="video/mp4">
@@ -397,7 +401,7 @@ Your browser does not support the video tag.
 <h4 id="glue-to">Glue To:<a class="headerlink" href="#glue-to" title="Permanent link">&para;</a></h4>
 <p>These modifiers allow you to model hair by sculpting a guide mesh or curve, to which the hair tips will be attached/glued. This is particularly useful for shorter hairstyles such as beards, eyebrows, and shaved sides.</p>
 <h5 id="glue-to-mesh">Glue to Mesh<a class="headerlink" href="#glue-to-mesh" title="Permanent link">&para;</a></h5>
-<p><strong>This feature 'glues' hair tips to a target mesh object</strong>. First, position the Glueed mesh object (its origin) near the hair. Then press the <code>Bind Glue Mesh</code> button to prevent hair tips from sliding and attach hair tips to guide mesh. After binding, you can edit or sculpt the Glueed object, and the hair tips will follow it.</p>
+<p><strong>This feature 'glues' hair tips to a target mesh object</strong>. First, position the Glued mesh object (its origin) near the hair. Then press the <code>Bind Glue Mesh</code> button to prevent hair tips from sliding and attach hair tips to guide mesh. After binding, you can edit or sculpt the Glued object, and the hair tips will follow it.</p>
 <video style="width:100%" controls>
 <source src="../img/geo_nodes_hair/track_to_mesh.mp4" type="video/mp4">
 Your browser does not support the video tag.
@@ -418,7 +422,7 @@ Your browser does not support the video tag.
 <p><em><strong>Bend at Root/Tip Factor</strong> - place Bending Target vector origin at: root (0) or tip (1). Default: 0.5 bending is applied at center of strand</em>
 &nbsp;</p>
 <blockquote>
-<p><strong>Note</strong>: Closest active/affected island is determined by Glueed object origin. Move it to change 'active' island.</p>
+<p><strong>Note</strong>: Closest active/affected island is determined by Glued object origin. Move it to change 'active' island.</p>
 <p><strong>Note</strong>: For non-destructive workflow it is good idea to manually create 'bind' shape-key, just after 'Bind Glue Mesh' button is pressed. Then work on new 'Deform' shape-key. If you do not like the edits, you can always go back to 'bind' shape-key.</p>
 </blockquote>
 <h5 id="glue-to-curve">Glue to Curve<a class="headerlink" href="#glue-to-curve" title="Permanent link">&para;</a></h5>
@@ -427,14 +431,14 @@ Your browser does not support the video tag.
 <source src="../img/geo_nodes_hair/track_to_curve.mp4" type="video/mp4">
 Your browser does not support the video tag.
 </video>
-<p><em>Use <code>Bind</code> button to prevets hair tips from 'sliding' on Glueed curve surface</em></p>
+<p><em>Use <code>Bind</code> button to prevent hair tips from 'sliding' on Glued curve surface</em></p>
 <video style="width:100%" controls>
   <source src="../video/cornrows_example.mp4" type="video/mp4">
   Your browser does not support the video tag.
 </video>
 <p><em>Demo of 'Cornrows' feature with Glue to Curve deformer. In this case the 'Samples Count' parameter defines density of 'cornrows'</em></p>
 <blockquote>
-<p><strong>Note</strong>: Closest active/affected island is determined by Glueed object origin. Move it to change 'active' island.</p>
+<p><strong>Note</strong>: Closest active/affected island is determined by Glued object origin. Move it to change 'active' island.</p>
 <p><strong>Note</strong>: Hair Tool <a href="../curve_tool.html#shape-keys">Curve Shape Keys</a> can be used to switch between 'bind' and 'deform' shape. This way you can work on non-destructive way, and restore original 'bind' shape at any time.</p>
 </blockquote>
 <video style="width:100%" controls>
@@ -526,7 +530,7 @@ Your browser does not support the video tag.
   <source src="../img/geo_nodes_hair/noise.mp4" type="video/mp4">
 Your browser does not support the video tag.
 </video>
-<p><em>Adding Uniofomr noise, to break up the straightness of the strands and then bit of 'Per Strands' noise to add some randomness to the strands</em></p>
+<p><em>Adding Uniform noise, to break up the straightness of the strands and then bit of 'Per Strands' noise to add some randomness to the strands</em></p>
 <ul>
 <li><strong>Global Scale</strong> - Scales overall noise effect. Default value 1.0 is good for default cube (2 meters in size). For human head (which is around 1/10th of its size) set it to 0.1</li>
 <li><strong>Noise Mask</strong> - Mask to control where the noise (both uniform and per-strand one) is applied.</li>
