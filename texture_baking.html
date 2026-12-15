@@ -184,11 +184,15 @@
 <li><strong>Random ID</strong> - give random color to each strand</li>
 <li><strong>Flow Map</strong> - perturbs tangent vector - useful for driving anisotropic specular direction</li>
 <li><strong>Direction Map</strong> - alternative to Flow Map. May give slightly better results</li>
-<li><strong>Depth</strong> - use empty named 'Depth_Driver' to control depth range of the pass</li>
+<li><strong>Depth</strong> - has <code>Use Local Depth</code> option:<ul>
+<li>Enabled: Each hair object gets its own full depth range (from 0 to 1).</li>
+<li>Disabled: Depth is measured from the ground up to the height of the <code>Depth_Driver</code> empty. All objects share this single depth range.</li>
 </ul>
-<blockquote>
+</li>
+</ul>
+<p><img alt="Dept Normalize" src="img/dept_normalize.jpg" />
+<em>Depth pass: top - with <code>Use Local Depth</code><br> bottom - without it</em></p>
 <p><strong>Note</strong>: You can select multiple passes by shift clicking on them, to bake them all at once. All objects that are inside bake collection (by default it uses 'Hair For Bake' collection) will receive proper material pass automatically</p>
-</blockquote>
 <h4 id="tweaking-hair">Tweaking Hair<a class="headerlink" href="#tweaking-hair" title="Permanent link">&para;</a></h4>
 <video width="100%" height="100%" controls>
   <source src="./video/baking_setup_geo.mp4" type="video/mp4">
