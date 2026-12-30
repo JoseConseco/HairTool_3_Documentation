@@ -164,6 +164,8 @@ Use:</p>
 </ul>
 <p>This operator ensures that curve: UVs, vertex colors, sampled Colors and other attributes are properly transferred to mesh version of hair.</p>
 <p>If you do not want to mess up with your original hair object, use Finalize Hair operator instead.</p>
+<p><img alt="FRAO" src="img/facelessez_vertexchannel.jpg" />
+<em>Hair converted to mesh stores Factor, Random and AO vertex colors in <code>ChannelPacked_FRAO</code></em></p>
 <h3 id="finalize-hair">Finalize Hair<a class="headerlink" href="#finalize-hair" title="Permanent link">&para;</a></h3>
 <p>Just like <a href="#convert-hair-to-mesh">Convert Hair To Mesh</a>, but the generated mesh will stored as separate object. This way your original object is safe (it won't be overwritten) and you can easily delete the generated copy when you're done exporting it.</p>
 <p><strong>Operator properties</strong> (F9):</p>
